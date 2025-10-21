@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Cyber-Tribal Money Portal Banner</title>
+<style>
+  body {
+    margin: 0;
+    background: #0a0a0a;
+    font-family: monospace;
+    overflow-x: hidden;
+  }
+
+  .banner-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    line-height: 10px; 
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .banner {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    position: relative;
+  }
+
+  .banner span {
+    display: inline-block;
+    margin: 0 0.5px;
+    font-size: 20px;
+    color: #0ff;
+    text-shadow: 0 0 4px #0ff, 0 0 8px #0ff, 0 0 16px #0ff;
+    position: relative;
+    animation: shimmer 2s ease-in-out infinite alternate, neonColor 4s linear infinite, pulseWave 6s linear infinite;
+    transition: all 0.3s ease;
+  }
+
+  .banner span::after {
+    content: attr(data-symbol);
+    position: absolute;
+    left: -15px;
+    top: 0;
+    color: #0ff;
+    opacity: 0.25;
+    text-shadow: 0 0 2px #0ff, 0 0 4px #0ff, 0 0 8px #0ff;
+    transform: scale(0.9);
+    animation: trail 2s linear infinite;
+  }
+
+  .banner span:nth-child(n) { animation-delay: calc(0.05s * var(--i)); }
+
+  .banner-container:hover span {
+    text-shadow: 0 0 8px #0ff, 0 0 16px #0ff, 0 0 32px #0ff;
+    transform: scale(1.1);
+  }
+
+  @keyframes shimmer {
+    0% { text-shadow: 0 -3px 15px #0ff, 0 3px 15px #0ff, 0 0 20px #0ff; }
+    50% { text-shadow: 0 -6px 30px #0ff, 0 6px 30px #0ff, 0 0 40px #0ff; }
+    100% { text-shadow: 0 -3px 15px #0ff, 0 3px 15px #0ff, 0 0 20px #0ff; }
+  }
+
+  @keyframes neonColor {
+    0% { color: #0ff; }
+    25% { color: #0f0; }
+    50% { color: #0af; }
+    75% { color: #a0f; }
+    100% { color: #0ff; }
+  }
+
+  @keyframes pulseWave {
+    0%, 100% { transform: translateY(0px); }
+    10% { transform: translateY(-3px); }
+    20% { transform: translateY(-6px); }
+    30% { transform: translateY(-3px); }
+    40% { transform: translateY(0px); }
+    50% { transform: translateY(3px); }
+    60% { transform: translateY(6px); }
+    70% { transform: translateY(3px); }
+    80% { transform: translateY(0px); }
+    90% { transform: translateY(-3px); }
+  }
+
+  @keyframes trail {
+    0% { opacity: 0.25; transform: translateX(-15px) scale(0.9);}
+    50% { opacity: 0.12; transform: translateX(-7px) scale(0.8);}
+    100% { opacity: 0; transform: translateX(0px) scale(0.7);}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner-container" id="bannerContainer">
+  <div class="banner" id="line1"></div>
+  <div class="banner" id="line2"></div>
+  <div class="banner" id="line3"></div>
+</div>
+
+<script>
+  const symbolsLine1 = ['/\\','>>','--','<<','~~'];
+  const symbolsLine2 = ['>>','~~','<<','>>','/\\'];
+  const symbolsLine3 = ['--','<<','>>','~~','/\\'];
+
+  function fillBanner(lineId, symbols) {
+    const line = document.getElementById(lineId);
+    line.innerHTML = '';
+    const screenChars = Math.ceil(window.innerWidth / 18);
+    for (let i = 0; i < screenChars; i++) {
+      const sym = symbols[i % symbols.length];
+      const span = document.createElement('span');
+      span.textContent = sym;
+      span.setAttribute('data-symbol', sym);
+      span.style.setProperty('--i', i);
+      line.appendChild(span);
+    }
+  }
+
+  function fillAll() {
+    fillBanner('line1', symbolsLine1);
+    fillBanner('line2', symbolsLine2);
+    fillBanner('line3', symbolsLine3);
+  }
+
+  window.addEventListener('resize', fillAll);
+  fillAll();
+
+  const bannerContainer = document.getElementById('bannerContainer');
+  bannerContainer.addEventListener('mousemove', e => {
+    const spans = bannerContainer.querySelectorAll('span');
+    spans.forEach((span, index) => {
+      const distance = Math.abs((e.clientX / window.innerWidth) - (index / spans.length));
+      const glow = 0.25 + (0.25 * (1 - distance));
+      span.style.setProperty('--trailOpacity', glow);
+      span.style.transform = `scale(${1 + 0.1 * (1 - distance)})`;
+    });
+  });
+</script>
+
+</body>
+</html>
